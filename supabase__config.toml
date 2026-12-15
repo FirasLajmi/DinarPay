@@ -1,0 +1,12 @@
+project_id = "dinar-pay"
+
+# The bridge and receiver authenticate with INTERNAL_WEBHOOK_SECRET (not a Supabase JWT),
+# and the OAuth callback validates the user's access token itself via auth.getUser().
+[functions.discord-ticket-bridge]
+verify_jwt = false
+
+[functions.bot-webhook-receiver]
+verify_jwt = false
+
+[functions.discord-oauth-callback]
+verify_jwt = false

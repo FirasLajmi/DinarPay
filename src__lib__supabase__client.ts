@@ -1,0 +1,9 @@
+import { createBrowserClient } from '@supabase/ssr';
+
+let client: ReturnType<typeof createBrowserClient> | undefined;
+
+/** Singleton browser client (anon key + user session). */
+export function supabaseBrowser() {
+  client ??= createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
+  return client;
+}
